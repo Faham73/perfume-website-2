@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import axios from 'axios';
+import api from '../../utils/axios';
 import { FaEye, FaEdit, FaTruck, FaCheck, FaTimes, FaClock, FaExclamationTriangle } from 'react-icons/fa';
 import './Admin.css';
 
@@ -45,7 +46,7 @@ const AdminOrders = () => {
 
   const fetchOrders = async () => {
     try {
-      const response = await axios.get('/api/admin/orders');
+      const response = await api.get('/api/admin/orders');
       setOrders(response.data.orders || []);
       setLoading(false);
     } catch (error) {
@@ -56,7 +57,7 @@ const AdminOrders = () => {
 
   const handleStatusUpdate = async (orderId, newStatus) => {
     try {
-      await axios.put(`/api/admin/orders/${orderId}/status`, { status: newStatus });
+      await api.put(`/api/admin/orders/${orderId}/status`, { status: newStatus });
       toast.success('Order status updated successfully');
       fetchOrders();
     } catch (error) {

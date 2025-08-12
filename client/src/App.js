@@ -17,6 +17,8 @@ import AdminDashboard from './pages/admin/Dashboard';
 import AdminProducts from './pages/admin/Products';
 import AdminOrders from './pages/admin/Orders';
 import AdminUsers from './pages/admin/Users';
+import AdminProfile from './pages/admin/Profile';
+import AdminOrdersPage from './pages/admin/AdminOrders';
 import PrivateRoute from './components/routing/PrivateRoute';
 import AdminRoute from './components/routing/AdminRoute';
 
@@ -71,6 +73,16 @@ function App() {
               <Route path="/admin/users" element={
                 <AdminRoute>
                   <AdminUsers />
+                </AdminRoute>
+              } />
+              <Route path="/admin/profile" element={
+                <AdminRoute>
+                  <AdminProfile />
+                </AdminRoute>
+              } />
+              <Route path="/admin/all-orders" element={
+                <AdminRoute>
+                  <AdminOrdersPage />
                 </AdminRoute>
               } />
             </Routes>

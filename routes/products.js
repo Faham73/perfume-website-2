@@ -140,7 +140,11 @@ router.get('/search', async (req, res) => {
 // @access  Public
 router.get('/categories', async (req, res) => {
   try {
-    const categories = await Product.distinct('category');
+    const defaultCategories = ['Men', 'Women', 'Unisex', 'Limited Edition', 'Seasonal'];
+    let categories = await Product.distinct('category');
+    if (!categories || categories.length < 2) {
+      categories = defaultCategories;
+    }
     res.json({
       success: true,
       categories
@@ -156,7 +160,11 @@ router.get('/categories', async (req, res) => {
 // @access  Public
 router.get('/brands', async (req, res) => {
   try {
-    const brands = await Product.distinct('brand');
+    const defaultBrands = ['Chanel', 'Dior', 'Tom Ford', 'Jo Malone', 'Byredo', 'Le Labo', 'Maison Margiela', 'Viktor&Rolf'];
+    let brands = await Product.distinct('brand');
+    if (!brands || brands.length < 2) {
+      brands = defaultBrands;
+    }
     res.json({
       success: true,
       brands
@@ -172,12 +180,19 @@ router.get('/brands', async (req, res) => {
 // @access  Public
 router.get('/:id', async (req, res) => {
   try {
-    const product = await Product.findById(req.params.id);
-    
+    const product = await Product.findById(req.params.id).populate('reviews.user', 'name');
     if (!product) {
       return res.status(404).json({ message: 'Product not found' });
     }
-
+    // Sort reviews by most recent (assuming reviews have _id or createdAt)
+    if (product.reviews && product.reviews.length > 0) {
+      product.reviews = product.reviews.sort((a, b) => {
+        if (a.createdAt && b.createdAt) {
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        }
+        return b._id.toString().localeCompare(a._id.toString());
+      });
+    }
     res.json({
       success: true,
       product

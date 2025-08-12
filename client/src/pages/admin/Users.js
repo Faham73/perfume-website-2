@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import axios from 'axios';
+import api from '../../utils/axios';
 import { FaEdit, FaTrash, FaUserShield, FaUser, FaEye, FaTimes, FaCheck, FaBan, FaSave } from 'react-icons/fa';
 import './Admin.css';
 
@@ -32,7 +33,7 @@ const AdminUsers = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get('/api/admin/users');
+      const response = await api.get('/api/admin/users');
       setUsers(response.data.users || []);
       setLoading(false);
     } catch (error) {
@@ -43,7 +44,7 @@ const AdminUsers = () => {
 
   const handleRoleUpdate = async (userId, newRole) => {
     try {
-      await axios.put(`/api/admin/users/${userId}/role`, { role: newRole });
+      await api.put(`/api/admin/users/${userId}/role`, { role: newRole });
       toast.success('User role updated successfully');
       fetchUsers();
     } catch (error) {
@@ -54,7 +55,7 @@ const AdminUsers = () => {
   const handleUserStatusToggle = async (userId, currentStatus) => {
     const newStatus = currentStatus === 'active' ? 'suspended' : 'active';
     try {
-      await axios.put(`/api/admin/users/${userId}/status`, { status: newStatus });
+      await api.put(`/api/admin/users/${userId}/status`, { status: newStatus });
       toast.success(`User ${newStatus === 'active' ? 'activated' : 'suspended'} successfully`);
       fetchUsers();
     } catch (error) {
@@ -99,7 +100,7 @@ const AdminUsers = () => {
     };
 
     try {
-      await axios.put(`/api/admin/users/${editingUser._id}`, updateData);
+      await api.put(`/api/admin/users/${editingUser._id}`, updateData);
       toast.success('User updated successfully');
       closeEditForm();
       fetchUsers();
@@ -111,7 +112,7 @@ const AdminUsers = () => {
   const deleteUser = async (userId) => {
     if (window.confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
       try {
-        await axios.delete(`/api/admin/users/${userId}`);
+        await api.delete(`/api/admin/users/${userId}`);
         toast.success('User deleted successfully');
         fetchUsers();
       } catch (error) {

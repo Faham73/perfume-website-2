@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { FaUsers, FaBox, FaShoppingCart, FaDollarSign, FaExclamationTriangle } from 'react-icons/fa';
 import './Admin.css';
+import api from '../../utils/axios';
 
 const Dashboard = () => {
   const [stats, setStats] = useState(null);
@@ -14,7 +15,7 @@ const Dashboard = () => {
 
   const fetchDashboardStats = async () => {
     try {
-      const response = await axios.get('/api/admin/dashboard');
+      const response = await api.get('/api/admin/dashboard');
       setStats(response.data.stats);
     } catch (error) {
       console.error('Error fetching dashboard stats:', error);

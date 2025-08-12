@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import axios from 'axios';
 import { FaEdit, FaTrash, FaPlus, FaImage, FaSave, FaTimes } from 'react-icons/fa';
 import './Admin.css';
+import api from '../../utils/axios';
 
 const AdminProducts = () => {
   const [products, setProducts] = useState([]);
@@ -59,7 +60,7 @@ const AdminProducts = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get('/api/admin/products');
+      const response = await api.get('/api/admin/products');
       console.log('Products response:', response.data);
       if (response.data.success && Array.isArray(response.data.products)) {
         setProducts(response.data.products);
@@ -82,7 +83,7 @@ const AdminProducts = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await axios.get('/api/products/categories');
+      const response = await api.get('/api/products/categories');
       if (response.data.success && Array.isArray(response.data.categories)) {
         // Use API categories if they exist, otherwise use defaults
         setCategories(response.data.categories.length > 0 ? response.data.categories : defaultCategories);
@@ -103,7 +104,7 @@ const AdminProducts = () => {
 
   const fetchBrands = async () => {
     try {
-      const response = await axios.get('/api/products/brands');
+      const response = await api.get('/api/products/brands');
       if (response.data.success && Array.isArray(response.data.brands)) {
         // Use API brands if they exist, otherwise use defaults
         setBrands(response.data.brands.length > 0 ? response.data.brands : defaultBrands);
@@ -184,12 +185,12 @@ const AdminProducts = () => {
       }
       
       if (editingProduct) {
-        await axios.put(`/api/admin/products/${editingProduct._id}`, productFormData, {
+        await api.put(`/api/admin/products/${editingProduct._id}`, productFormData, {
           headers: { 'Content-Type': 'multipart/form-data' }
         });
         toast.success('Product updated successfully');
       } else {
-        await axios.post('/api/admin/products', productFormData, {
+        await api.post('/api/admin/products', productFormData, {
           headers: { 'Content-Type': 'multipart/form-data' }
         });
         toast.success('Product added successfully');
@@ -223,7 +224,7 @@ const AdminProducts = () => {
   const handleDelete = async (productId) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
-        await axios.delete(`/api/admin/products/${productId}`);
+        await api.delete(`/api/admin/products/${productId}`);
         toast.success('Product deleted successfully');
         fetchProducts();
       } catch (error) {

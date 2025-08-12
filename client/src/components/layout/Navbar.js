@@ -61,7 +61,11 @@ const Navbar = () => {
               <div className="user-menu" style={styles.userMenu}>
                 <span style={styles.userName}>Hello, {user?.name}</span>
                 {user?.role === 'admin' && (
-                  <Link to="/admin" style={styles.adminLink}>Admin</Link>
+                  <>
+                    <Link to="/admin" style={styles.adminLink}>Admin</Link>
+                    <Link to="/admin/profile" style={styles.adminLink}>Admin Profile</Link>
+                    <Link to="/admin/all-orders" style={styles.adminLink}>All Orders</Link>
+                  </>
                 )}
                 <Link to="/profile" style={styles.link}>Profile</Link>
                 <Link to="/orders" style={styles.link}>Orders</Link>
@@ -114,9 +118,17 @@ const Navbar = () => {
           {isAuthenticated ? (
             <>
               {user?.role === 'admin' && (
-                <Link to="/admin" style={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>
-                  Admin Panel
-                </Link>
+                <>
+                  <Link to="/admin" style={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>
+                    Admin Panel
+                  </Link>
+                  <Link to="/admin/profile" style={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>
+                    Admin Profile
+                  </Link>
+                  <Link to="/admin/all-orders" style={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>
+                    All Orders
+                  </Link>
+                </>
               )}
               <Link to="/profile" style={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>
                 Profile
